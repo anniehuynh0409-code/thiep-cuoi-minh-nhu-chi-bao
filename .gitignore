@@ -1,0 +1,3 @@
+# Guest names are kept locally; only generated invitations are published.
+/data/guests.json
+/dist/

@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "guests": [
+    {
+      "id": "8f3c2a7d",
+      "name": "Tên khách mời",
+      "active": true
+    }
+  ]
+}
