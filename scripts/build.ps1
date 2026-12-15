@@ -29,7 +29,8 @@ Copy-Item -LiteralPath $sourceCss -Destination (Join-Path $assets 'css\invitatio
 Copy-Item -LiteralPath $sourceJs -Destination (Join-Path $assets 'js\invitation.js')
 $template = [System.IO.File]::ReadAllText($templatePath, [System.Text.Encoding]::UTF8)
 $utf8 = [System.Text.UTF8Encoding]::new($false)
-$page = $template.Replace('{{ASSET_PREFIX}}','./').Replace('{{GUEST_NAME}}','Quý khách')
+$genericName = -join @([char]81, [char]117, [char]253, [char]32, [char]107, [char]104, [char]225, [char]99, [char]104)
+$page = $template.Replace('{{ASSET_PREFIX}}','./').Replace('{{GUEST_NAME}}',$genericName)
 [System.IO.File]::WriteAllText((Join-Path $outputRoot 'index.html'),$page,$utf8)
 foreach ($guest in $activeGuests) {
     $id = [string]$guest.id; $name = [System.Net.WebUtility]::HtmlEncode([string]$guest.name)
